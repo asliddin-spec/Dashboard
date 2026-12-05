@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard v.01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<button class="burger" id="burger" aria-label="Menyu">☰</button>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span>Dashboard</span><small>v.01</small>
+  </div>
+  <nav class="nav" id="nav"></nav>
+
+  <div class="pro">
+    <p>Upgrade to PRO to get access all Features!</p>
+    <button id="proBtn">Get Pro Now!</button>
+  </div>
+
+  <div class="user" id="userBox">
+    <div class="avatar" style="background:#e4a98a">E</div>
+    <div><b>Evano</b><span>Project Manager</span></div>
+    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    <ul class="menu" id="userMenu">
+      <li>Profil</li><li>Sozlamalar</li><li id="logout">Chiqish</li>
+    </ul>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="top">
+    <h1>Hello Evano 👋🏼,</h1>
+    <label class="search top-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="globalSearch" placeholder="Search"></label>
+  </header>
+
+  <section class="stats card">
+    <div class="stat"><div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14c2.2.7 3.5 2.6 3.5 6"/></svg></div>
+      <div><span>Total Customers</span><strong id="sTotal">5,423</strong><em class="up">▲ 16% <i>this month</i></em></div></div>
+    <div class="stat"><div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5"/><path d="M15 18l2 2 4-4"/></svg></div>
+      <div><span>Members</span><strong id="sMembers">1,893</strong><em class="down">▼ 1% <i>this month</i></em></div></div>
+    <div class="stat"><div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></svg></div>
+      <div><span>Active Now</span><strong id="sActive">189</strong><div class="faces" id="faces"></div></div></div>
+  </section>
+
+  <section class="card table-card">
+    <div class="thead-row">
+      <div>
+        <h2>All Customers</h2>
+        <button class="filter" id="activeFilter">Active Members</button>
+      </div>
+      <div class="tools">
+        <label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="tableSearch" placeholder="Search"></label>
+        <label class="sort">Short by : <select id="sort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="name">Name A–Z</option><option value="company">Company</option></select></label>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Customer Name</th><th>Company</th><th>Phone Number</th><th>Email</th><th>Country</th><th class="c">Status</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="foot">
+      <span id="info"></span>
+      <div class="pager" id="pager"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal"><div class="box"><h3>PRO tarif 🚀</h3><p>Barcha funksiyalarga kirish uchun PRO ga o'ting.</p><button id="modalClose">Yopish</button></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
